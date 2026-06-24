@@ -45,11 +45,12 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "django_crontab",
     'locations',
     'core',
     'weather',
     "subscription",
-    "send_weather_reports"
+    "send_weather_reports",
 ]
 
 MIDDLEWARE = [
@@ -132,3 +133,11 @@ STATIC_URL = 'static/'
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 
 DEFAULT_FROM_EMAIL = "weather-report@example.com"
+
+CRONJOBS = [
+    (
+        "0 */6 * * *",
+        "django.core.management.call_command",
+        ['send_weather_reports.services.send_weather_to_active_subscriptions'],
+    ),
+]

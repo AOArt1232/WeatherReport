@@ -39,10 +39,10 @@ def send_weather_to_active_subscriptions():
         city_name = subscription.city.name
 
         if city_name not in weather_cache:
-            snapshot = weather_client.fetch_and_store_current_weather(subscription.city_name)
-            weather_cache[subscription.city_name] = snapshot
+            snapshot = weather_client.fetch_and_store_current_weather(city_name)
+            weather_cache[city_name] = snapshot
         else:
-            snapshot = weather_cache[subscription.city_name]
+            snapshot = weather_cache[city_name]
 
         send_weather_email(subscription, snapshot)
         num_of_subscriptions += 1

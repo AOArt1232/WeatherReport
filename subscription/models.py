@@ -8,7 +8,7 @@ class Subscription(models.Model):
     city = models.ForeignKey(
         City,
         on_delete=models.CASCADE,
-        related_name="subscription"
+        related_name="subscriptions"
     )
 
     DAILY = "daily"
@@ -38,7 +38,7 @@ class EmailLog(models.Model):
     city = models.ForeignKey(
         City,
         on_delete=models.CASCADE,
-        related_name="subscription"
+        related_name="email_logs"
     )
     sent_at = models.DateField(auto_now_add=True)
     status = ...
